@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.map
 
 class ProductRepositoryImpl(private val dao: ProductDao) : ProductRepository {
     override fun observeProducts(): Flow<List<Product>> {
-        return dao.observeAll().map {
+        return dao.observeAllWithBatches().map {
             entities -> entities.map {
                 it.toDomain()
         }
