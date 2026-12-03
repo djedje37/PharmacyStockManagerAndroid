@@ -20,14 +20,13 @@ fun batch(
     expirationDate = expirationDate,
     receivedDate = receivedDate,
     purchasePrice = purchasePrice
-
 )
 
 fun product(
     id: Long = 1,
     cip: String = "3400000001",
     name: String = "Produit to Test",
-    category: String = ProductCategory.entries.first().toString(),
+    category: ProductCategory = ProductCategory.entries.first(),
     publicPrice: Double = 20.0,
     reimbursementBase: Double = 10.0,
     valRate: VATRate = VATRate.entries.first(),
@@ -41,7 +40,7 @@ fun product(
     category = category,
     publicPrice = publicPrice,
     reimbursementBase = reimbursementBase,
-    vatRate = valRate.rawValue,
+    vatRate = valRate,
     alertThreshold = alertThreshold,
     geoCode = geoCode,
     batches = batches

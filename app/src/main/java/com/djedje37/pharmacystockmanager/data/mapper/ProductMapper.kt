@@ -4,6 +4,8 @@ import com.djedje37.pharmacystockmanager.data.local.entity.ProductEntity
 import com.djedje37.pharmacystockmanager.data.local.relation.ProductWithBatches
 import com.djedje37.pharmacystockmanager.domain.model.Batch
 import com.djedje37.pharmacystockmanager.domain.model.Product
+import com.djedje37.pharmacystockmanager.domain.model.ProductCategory
+import com.djedje37.pharmacystockmanager.domain.model.VATRate
 import java.time.LocalDate
 
 
@@ -12,10 +14,10 @@ fun ProductEntity.toDomain(batches: List<Batch>) = Product(
     id = id,
     cip = cip,
     name = name,
-    category = category,
+    category = ProductCategory.fromName(category),
     publicPrice = publicPrice,
     reimbursementBase = reimbursementBase,
-    vatRate = vatRate,
+    vatRate = VATRate.fromRaw(vatRate),
     alertThreshold = alertThreshold,
     geoCode = geoCode,
     batches = batches,
@@ -25,10 +27,10 @@ fun Product.toEntity() = ProductEntity(
     id = id,
     cip = cip,
     name = name,
-    category = category,
+    category = category.name,
     publicPrice = publicPrice,
     reimbursementBase = reimbursementBase,
-    vatRate = vatRate,
+    vatRate = vatRate.rawValue,
     alertThreshold = alertThreshold,
     geoCode = geoCode,
 )

@@ -25,7 +25,7 @@ fun ProductDetailScreen(state: ProductDetailUiState, onBack: () -> Unit) {
             else -> {
                 Text(product.name, style = MaterialTheme.typography.headlineSmall)
                 DetailRow("CIP", product.cip)
-                DetailRow("Catégorie", product.category)
+                DetailRow("Catégorie", product.category.name)
                 DetailRow("Prix public", product.publicPrice.toString())
               //  DetailRow("Prix d'achat", product.purchasePrice.toString())
                // DetailRow("Stock", "${product.currentStock} (seuil ${product.alertThreshold})")

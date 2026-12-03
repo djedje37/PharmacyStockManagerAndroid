@@ -2,6 +2,7 @@ package com.djedje37.pharmacystockmanager.data.local.seed
 
 import com.djedje37.pharmacystockmanager.data.local.entity.BatchEntity
 import com.djedje37.pharmacystockmanager.data.local.entity.ProductEntity
+import com.djedje37.pharmacystockmanager.domain.model.ProductCategory
 
 
 // JSon -> Room
@@ -9,7 +10,7 @@ import com.djedje37.pharmacystockmanager.data.local.entity.ProductEntity
 fun SeedProductDto.toEntity() = ProductEntity(
     cip = cip,
     name = name,
-    category = category,
+    category = ProductCategory.fromRaw(category).name ,
     publicPrice = publicPrice,
     reimbursementBase = reimbursementBase,
     vatRate = vatRate,

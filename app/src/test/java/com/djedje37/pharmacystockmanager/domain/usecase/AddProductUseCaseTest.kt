@@ -8,7 +8,6 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
 class AddProductUseCaseTest {
-
     @Test
     fun invokeWithBlankCipReturnsBlankCipError() = runTest {
         val useCase = AddProductUseCase(FakeProductRepository())

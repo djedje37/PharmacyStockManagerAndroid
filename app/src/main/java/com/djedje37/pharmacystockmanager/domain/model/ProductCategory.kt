@@ -17,5 +17,8 @@ enum class ProductCategory(val rawValue: String) {
     companion object {
         fun fromRaw(raw: String): ProductCategory =
             entries.firstOrNull { it.rawValue == raw } ?: AUTRE
+
+        fun fromName(name: String): ProductCategory =
+            entries.firstOrNull { it.name == name } ?: AUTRE
     }
 }
