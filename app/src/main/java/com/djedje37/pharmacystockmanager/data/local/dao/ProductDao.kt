@@ -14,7 +14,7 @@ interface ProductDao {
     @Query("SELECT * FROM products WHERE id = :id")
     fun observeById(id: Long): Flow<ProductWithBatches>
 
-    @Query("SELECT * FROM products WHERE cip = :cip")
+    @Query("SELECT COUNT(*) FROM products WHERE cip = :cip")
     fun countByCip(cip : String) : Int
 
 
